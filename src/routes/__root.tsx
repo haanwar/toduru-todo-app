@@ -1,5 +1,6 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import appCss from '../styles.css?url'
+import TodoMainLayout from '@/components/TodoMainLayout'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -24,6 +25,7 @@ export const Route = createRootRoute({
   }),
 
   shellComponent: RootDocument,
+  component: () => <TodoMainLayout />
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
@@ -34,17 +36,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
-        {/* <TanStackDevtools
-          config={{
-            position: 'bottom-right',
-          }}
-          plugins={[
-            {
-              name: 'Tanstack Router',
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        /> */}
         <Scripts />
       </body>
     </html>
