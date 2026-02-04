@@ -1,3 +1,4 @@
+import Profile from '@/components/profile/Profile'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/profile')({
@@ -5,5 +6,5 @@ export const Route = createFileRoute('/profile')({
 })
 
 function RouteComponent() {
-  return <div>Hello "/profile"!</div>
+  return <Profile />
 }

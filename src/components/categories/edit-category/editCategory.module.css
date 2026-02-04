@@ -1,0 +1,95 @@
+.create_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 2rem;
+}
+
+.form_card {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.form_title {
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.category_form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.input_group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input_group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  opacity: 0.8;
+}
+
+.input_field {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input_field:focus {
+  border-color: var(--text-primary);
+}
+
+.form_actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.submit_btn {
+  flex: 2;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.submit_btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.cancel_btn {
+  flex: 1;
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--accent-red); /* Your red accent color */
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.submit_btn:hover:not(:disabled) {
+  opacity: 0.9;
+}

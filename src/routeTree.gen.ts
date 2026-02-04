@@ -11,8 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as CreateTodoRouteImport } from './routes/createTodo'
+import { Route as CreateCategoryRouteImport } from './routes/createCategory'
 import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TodoTodoIdRouteImport } from './routes/todo.$todoId'
+import { Route as EditCategoryCategoryRouteImport } from './routes/editCategory.$category'
 
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
@@ -22,6 +26,16 @@ const SettingsRoute = SettingsRouteImport.update({
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateTodoRoute = CreateTodoRouteImport.update({
+  id: '/createTodo',
+  path: '/createTodo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateCategoryRoute = CreateCategoryRouteImport.update({
+  id: '/createCategory',
+  path: '/createCategory',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CategoriesRoute = CategoriesRouteImport.update({
@@ -34,39 +48,90 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TodoTodoIdRoute = TodoTodoIdRouteImport.update({
+  id: '/todo/$todoId',
+  path: '/todo/$todoId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditCategoryCategoryRoute = EditCategoryCategoryRouteImport.update({
+  id: '/editCategory/$category',
+  path: '/editCategory/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/categories': typeof CategoriesRoute
+  '/createCategory': typeof CreateCategoryRoute
+  '/createTodo': typeof CreateTodoRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
+  '/editCategory/$category': typeof EditCategoryCategoryRoute
+  '/todo/$todoId': typeof TodoTodoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/categories': typeof CategoriesRoute
+  '/createCategory': typeof CreateCategoryRoute
+  '/createTodo': typeof CreateTodoRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
+  '/editCategory/$category': typeof EditCategoryCategoryRoute
+  '/todo/$todoId': typeof TodoTodoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/categories': typeof CategoriesRoute
+  '/createCategory': typeof CreateCategoryRoute
+  '/createTodo': typeof CreateTodoRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
+  '/editCategory/$category': typeof EditCategoryCategoryRoute
+  '/todo/$todoId': typeof TodoTodoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/categories' | '/profile' | '/settings'
+  fullPaths:
+    | '/'
+    | '/categories'
+    | '/createCategory'
+    | '/createTodo'
+    | '/profile'
+    | '/settings'
+    | '/editCategory/$category'
+    | '/todo/$todoId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/categories' | '/profile' | '/settings'
-  id: '__root__' | '/' | '/categories' | '/profile' | '/settings'
+  to:
+    | '/'
+    | '/categories'
+    | '/createCategory'
+    | '/createTodo'
+    | '/profile'
+    | '/settings'
+    | '/editCategory/$category'
+    | '/todo/$todoId'
+  id:
+    | '__root__'
+    | '/'
+    | '/categories'
+    | '/createCategory'
+    | '/createTodo'
+    | '/profile'
+    | '/settings'
+    | '/editCategory/$category'
+    | '/todo/$todoId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CategoriesRoute: typeof CategoriesRoute
+  CreateCategoryRoute: typeof CreateCategoryRoute
+  CreateTodoRoute: typeof CreateTodoRoute
   ProfileRoute: typeof ProfileRoute
   SettingsRoute: typeof SettingsRoute
+  EditCategoryCategoryRoute: typeof EditCategoryCategoryRoute
+  TodoTodoIdRoute: typeof TodoTodoIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -85,6 +150,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/createTodo': {
+      id: '/createTodo'
+      path: '/createTodo'
+      fullPath: '/createTodo'
+      preLoaderRoute: typeof CreateTodoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/createCategory': {
+      id: '/createCategory'
+      path: '/createCategory'
+      fullPath: '/createCategory'
+      preLoaderRoute: typeof CreateCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categories': {
       id: '/categories'
       path: '/categories'
@@ -99,14 +178,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/todo/$todoId': {
+      id: '/todo/$todoId'
+      path: '/todo/$todoId'
+      fullPath: '/todo/$todoId'
+      preLoaderRoute: typeof TodoTodoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editCategory/$category': {
+      id: '/editCategory/$category'
+      path: '/editCategory/$category'
+      fullPath: '/editCategory/$category'
+      preLoaderRoute: typeof EditCategoryCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CategoriesRoute: CategoriesRoute,
+  CreateCategoryRoute: CreateCategoryRoute,
+  CreateTodoRoute: CreateTodoRoute,
   ProfileRoute: ProfileRoute,
   SettingsRoute: SettingsRoute,
+  EditCategoryCategoryRoute: EditCategoryCategoryRoute,
+  TodoTodoIdRoute: TodoTodoIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,33 @@
+.main_layout{
+  width: 100%;
+  background-color: var(--bg-primary);
+}
+
+.navbar_tabs{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+}
+
+.navbar_tabs a {
+  text-decoration: none;
+  color: var(--tabs-text-primary);
+  padding: 8px 16px;
+  flex: 1;
+  text-align: center;
+  border-bottom: 1px solid var(--navbar-bottom-border);
+}
+
+.navbar_tabs a.active {
+  border-bottom: 2px solid var(--accent-red);
+}
+
+.navbar_wrapper{
+    width: 100%;
+}
+
+.navbar_logo{
+    text-align: center;
+    color: var(--text-primary);
+}

@@ -1,0 +1,67 @@
+.todo_container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid var(--navbar-bottom-border);
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.todo_container:hover {
+  background-color: var(--navbar-bottom-border);
+}
+
+.todo_info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.todo_title {
+  font-size: 1rem;
+  color: var(--todo-title-text);
+}
+
+.todo_category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--todo-category-color);
+  background: #f0f0f0;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.todo_actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo_actions button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: none;
+  transition: all 0.2s;
+}
+
+.edit_btn {
+  color: var(--todo-title-text);
+  border-color: #ddd !important;
+}
+
+.edit_btn:hover {
+  background-color: #eee;
+}
+
+.delete_btn {
+  color: var(--accent-red);
+}
+
+.delete_btn:hover {
+  background-color: #fff1f0;
+  border-color: #ffa39e !important;
+}

@@ -1,3 +1,4 @@
+import CategoriesList from '@/components/categories/categories-list/CategoriesList'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/categories')({
@@ -5,5 +6,5 @@ export const Route = createFileRoute('/categories')({
 })
 
 function RouteComponent() {
-  return <div>Hello "/categories"!</div>
+  return <CategoriesList />
 }

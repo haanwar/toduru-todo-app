@@ -1,6 +1,8 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import appCss from '../styles.css?url'
-import TodoMainLayout from '@/components/TodoMainLayout'
+import TodoMainLayout from '@/components/todo-main-layout/TodoMainLayout'
+import { useStore } from '@/store/useStore'
+import { useEffect } from 'react'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -13,7 +15,7 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Toduru Todo App',
+        title: 'Toduru',
       },
     ],
     links: [
@@ -25,7 +27,15 @@ export const Route = createRootRoute({
   }),
 
   shellComponent: RootDocument,
-  component: () => <TodoMainLayout />
+  component: () => {
+    const theme = useStore((state) => state.theme)
+
+    useEffect(() => {
+      document.documentElement.className = theme 
+    }, [theme])
+    
+    return <TodoMainLayout />
+  }
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
